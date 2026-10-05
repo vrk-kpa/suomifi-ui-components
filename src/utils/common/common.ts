@@ -86,6 +86,7 @@ const isValidTimeString = (timeStr: string) => {
  *  - 1-2 characters which form a valid hour designation are autocompleted to full time: 14 --> 14.00 and 9 --> 9.00
  *  - 4 characters which form a valid "military time" will be autocompleted to full time: 1400 --> 14.00
  *  - A leading zero will be removed from hours in an otherwise valid time: 09.00 --> 9.00
+ *  - Leading zero is kept for single-digit hours with a leading zero: 0.20 --> 0.20
  *  - The colon : character will be replaced by the dot . character in an otherwise valid time: 12:00 --> 12.00
  * @param timeStr Time input value
  * @returns An autocompleted time string or `null` if no automatic completions could be perfomed
@@ -111,14 +112,10 @@ export const autocompleteTimeString = (timeStr: string): string | null => {
     return `${hoursInt}.${timeStr[2]}${timeStr[3]}`;
   }
 
-  // Remove leading zero from an otherwise valid time
-  if (isValidTimeString(timeStr) && timeStr[0] === '0') {
-    return `${timeStr[1]}.${timeStr[3]}${timeStr[4]}`;
-  }
-
-  // Change : to . in an otherwise valid time
+  // Remove leading zero from an otherwise valid time and change : to .
   if (isValidTimeString(timeStr)) {
-    return timeStr.replace(':', '.');
+    const [hours, minutes] = timeStr.replace(':', '.').split('.');
+    return `${parseInt(hours, 10)}.${minutes}`;
   }
 
   return null;
