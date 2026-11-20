@@ -10,7 +10,7 @@ import {
 
 export type ToastState = 'hidden' | 'open' | 'closing';
 
-export const TOAST_CLOSING_CLASS_NAME = 'toast--closing';
+export const TOAST_CLOSING_CLASS_NAME = 'fi-toast--closing';
 
 export interface UseToastOptions {
   /**
