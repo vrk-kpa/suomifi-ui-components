@@ -813,7 +813,8 @@ class BaseSingleSelect<T> extends Component<
                           <SelectItemAddition
                             hintText={itemAdditionHelpText}
                             hasKeyboardFocus={
-                              filterInputValue === focusedDescendantId
+                              filterInputValue.toLowerCase() ===
+                              focusedDescendantId
                             }
                             id={`${id}-${filterInputValue.toLowerCase()}`}
                             onClick={() => {

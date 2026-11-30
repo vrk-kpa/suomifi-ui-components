@@ -227,6 +227,27 @@ test('className: has given custom classname', async () => {
 });
 
 describe('filter', () => {
+  it('should filter with case insensitivity', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <SingleSelect
+        labelText="Tools"
+        clearButtonLabel="Clear selection"
+        items={tools}
+        ariaOptionsAvailableText="Options available"
+        noItemsText="No items"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.type(input, 'Hammer');
+
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent('Jackhammer');
+    expect(items[1]).toHaveTextContent('Hammer');
+    expect(items[2]).toHaveTextContent('Sledgehammer');
+  });
+
   it('should be available with default selection', async () => {
     const user = userEvent.setup();
     const { getByRole, getAllByRole } = render(BasicSingleSelect);
@@ -509,6 +530,110 @@ describe('custom item addition mode', () => {
     await waitForPosition();
     const resetItems = getAllByRole('option');
     expect(resetItems).toHaveLength(9);
+  });
+
+  it('should allow user to add and select option with lowercase letters', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <SingleSelect
+        allowItemAddition={true}
+        itemAdditionHelpText="Add custom item"
+        labelText="Tools"
+        clearButtonLabel="Clear selection"
+        items={tools}
+        ariaOptionsAvailableText="Options available"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.click(input);
+    await user.type(input, 'hammm');
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(1);
+    const extraItem = items[0];
+    expect(extraItem).toHaveTextContent('hammm');
+
+    await user.keyboard('{ArrowDown}');
+    expect(extraItem).toHaveClass(
+      'fi-select-item-addition_item--hasKeyboardFocus',
+    );
+
+    await user.click(extraItem);
+    expect(input).toHaveValue('hammm');
+
+    await user.click(input);
+    await waitForPosition();
+    const updatedItems = getAllByRole('option');
+    expect(updatedItems).toHaveLength(10);
+    const updatedItem = updatedItems[9];
+    expect(updatedItem).toHaveTextContent('hammm');
+    expect(updatedItem).toHaveClass('fi-select-item--selected');
+  });
+
+  it('should allow user to add and select option with uppercase letters', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <SingleSelect
+        allowItemAddition={true}
+        itemAdditionHelpText="Add custom item"
+        labelText="Tools"
+        clearButtonLabel="Clear selection"
+        items={tools}
+        ariaOptionsAvailableText="Options available"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.click(input);
+    await user.type(input, 'Hammm');
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(1);
+    const extraItem = items[0];
+    expect(extraItem).toHaveTextContent('Hammm');
+
+    await user.keyboard('{ArrowDown}');
+    expect(extraItem).toHaveClass(
+      'fi-select-item-addition_item--hasKeyboardFocus',
+    );
+
+    await user.click(extraItem);
+    expect(input).toHaveValue('Hammm');
+
+    await user.click(input);
+    await waitForPosition();
+    const updatedItems = getAllByRole('option');
+    expect(updatedItems).toHaveLength(10);
+    const updatedItem = updatedItems[9];
+    expect(updatedItem).toHaveTextContent('Hammm');
+    expect(updatedItem).toHaveClass('fi-select-item--selected');
+  });
+
+  it('should filter own option with case insensitivity', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <SingleSelect
+        allowItemAddition={true}
+        itemAdditionHelpText="Add custom item"
+        labelText="Tools"
+        clearButtonLabel="Clear selection"
+        items={tools}
+        ariaOptionsAvailableText="Options available"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.click(input);
+    await user.type(input, 'Hammm');
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(1);
+    const extraItem = items[0];
+    expect(extraItem).toHaveTextContent('Hammm');
+    await user.click(extraItem);
+
+    await user.type(input, 'hammm');
+    await waitForPosition();
+    const updatedItems = getAllByRole('option');
+    expect(updatedItems).toHaveLength(1);
+    const updatedItem = updatedItems[0];
+    expect(updatedItem).toHaveTextContent('Hammm');
+    expect(updatedItem).toHaveClass('fi-select-item--selected');
   });
 });
 

@@ -718,6 +718,76 @@ describe('custom item addition mode', () => {
     const resetItems = getAllByRole('option');
     expect(resetItems).toHaveLength(9);
   });
+
+  it('should allow user to add and select option with lowercase letters', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <MultiSelect
+        allowItemAddition={true}
+        itemAdditionHelpText="Add custom item"
+        labelText="Tools"
+        items={tools}
+        removeAllButtonLabel="Remove all selections"
+        ariaSelectedAmountText="tools selected"
+        ariaOptionsAvailableText="options available"
+        ariaOptionChipRemovedText="removed"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.type(input, 'hamm');
+    await waitForPosition();
+
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(4);
+    const hammItem = items[3];
+    expect(hammItem).toHaveTextContent('hamm');
+    await user.click(hammItem);
+    await waitForPosition();
+
+    await user.click(input);
+    await waitForPosition();
+    const updatedItems = getAllByRole('option');
+    expect(updatedItems).toHaveLength(4);
+
+    const updatedItem = updatedItems[3];
+    expect(updatedItem).toHaveTextContent('hamm');
+    expect(updatedItem).toHaveClass('fi-select-item--selected');
+  });
+
+  it('should allow user to add and select option with uppercase letters', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getAllByRole } = render(
+      <MultiSelect
+        allowItemAddition={true}
+        itemAdditionHelpText="Add custom item"
+        labelText="Tools"
+        items={tools}
+        removeAllButtonLabel="Remove all selections"
+        ariaSelectedAmountText="tools selected"
+        ariaOptionsAvailableText="options available"
+        ariaOptionChipRemovedText="removed"
+      />,
+    );
+    const input = getByRole('combobox');
+    await user.type(input, 'Hamm');
+    await waitForPosition();
+
+    const items = getAllByRole('option');
+    expect(items).toHaveLength(4);
+    const hammItem = items[3];
+    expect(hammItem).toHaveTextContent('Hamm');
+    await user.click(hammItem);
+    await waitForPosition();
+
+    await user.click(input);
+    await waitForPosition();
+    const updatedItems = getAllByRole('option');
+    expect(updatedItems).toHaveLength(4);
+
+    const updatedItem = updatedItems[3];
+    expect(updatedItem).toHaveTextContent('Hamm');
+    expect(updatedItem).toHaveClass('fi-select-item--selected');
+  });
 });
 
 describe('forward ref', () => {
