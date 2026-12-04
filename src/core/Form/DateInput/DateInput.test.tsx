@@ -70,6 +70,9 @@ describe('snapshots match', () => {
         />,
       );
       await user.click(getByRole('button'));
+      await waitFor(() => {
+        expect(baseElement.querySelector('[role="dialog"]')).toBeVisible();
+      });
       expect(baseElement).toMatchSnapshot();
       cleanup();
     });

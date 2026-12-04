@@ -188,10 +188,10 @@ export const BaseDatePicker = (props: InternalDatePickerProps) => {
   }, [dialogElement, smallScreen]);
 
   useEffect(() => {
-    if (isPositioned || smallScreen) {
+    if (smallScreen ? dropdownWidthsCalculated : isPositioned) {
       focusDate();
     }
-  }, [isPositioned, smallScreen]);
+  }, [isPositioned, smallScreen, dropdownWidthsCalculated]);
 
   useEffect(() => {
     if (smallScreen && smallScreenAppRef.current) {
