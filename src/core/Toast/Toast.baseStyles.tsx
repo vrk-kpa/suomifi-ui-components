@@ -1,7 +1,35 @@
-import { css } from 'styled-components';
+import { css, keyframes } from 'styled-components';
 import { SuomifiTheme } from '../theme';
 import { font, element } from '../theme/reset';
 import { MarginProps, buildSpacingCSS } from '../theme/utils/spacing';
+
+const toastIn = keyframes`
+  from {
+    translate: calc(100% + var(--fi-toast-offset, 100vw)) 0;
+  }
+`;
+
+const toastOut = keyframes`
+  to {
+    translate: calc(100% + var(--fi-toast-offset, 100vw)) 0;
+  }
+`;
+
+const animationStyles = (theme: SuomifiTheme) => css`
+  &.fi-toast--animated {
+    animation: ${toastIn} ${theme.transitions.toastTime}
+      ${theme.transitions.toastTimingFunction} both;
+
+    &.fi-toast--closing {
+      animation-name: ${toastOut};
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 1ms;
+    }
+  }
+`;
 
 export const baseStyles = (
   theme: SuomifiTheme,
@@ -12,6 +40,7 @@ export const baseStyles = (
   ${font(theme)('bodyTextSmall')}
   ${buildSpacingCSS(globalMargins)}
   ${buildSpacingCSS(propMargins, true)}
+  ${animationStyles(theme)}
   border-top: 4px solid ${theme.colors.successBase};
   width: 100%;
   box-shadow: ${theme.shadows.wideBoxShadow};

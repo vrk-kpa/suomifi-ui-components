@@ -70,6 +70,8 @@ export const toastClassNames = {
   icon: `${baseClassName}_icon`,
   iconWrapper: `${baseClassName}_icon-wrapper`,
   closeButton: `${baseClassName}_close-button`,
+  animated: `${baseClassName}--animated`,
+  closing: `${baseClassName}--closing`,
 };
 const BaseToast = (props: ToastProps) => {
   const {
