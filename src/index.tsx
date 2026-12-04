@@ -213,6 +213,10 @@ export {
   ConfigContextProps,
 } from './core/utils/ConfigProvider/ConfigProvider';
 export { getLogger, setLogger, Logger } from './utils/log/logger';
+export {
+  useAnnouncer,
+  UseAnnouncerProps,
+} from './core/utils/Announcer/useAnnouncer';
 export { autocompleteTimeString } from './utils/common';
 export {
   suomifiDesignTokens,
