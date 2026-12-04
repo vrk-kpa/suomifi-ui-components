@@ -7,14 +7,17 @@ import {
   type FocusEvent,
   type RefObject,
 } from 'react';
+import classnames from 'classnames';
+import { toastClassNames } from './Toast';
 
 export type ToastState = 'hidden' | 'open' | 'closing';
 
-export const TOAST_CLOSING_CLASS_NAME = 'fi-toast--closing';
+export const TOAST_CLOSING_CLASS_NAME = toastClassNames.closing;
 
 export interface UseToastOptions {
   /**
    * Time in ms before the toast closes automatically.
+   * Pass `null` to disable auto-dismiss, e.g. for toasts that contain actions.
    * @default 10000
    */
   duration?: number | null;
@@ -23,7 +26,12 @@ export interface UseToastOptions {
    */
   returnFocusRef?: RefObject<HTMLElement | null>;
   /**
-   * Backup timer for unmounting toast in case animation doesn't finish
+   * Start in the open state, e.g. when each toast mounts as part of a list.
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Backup timer for unmounting the toast in case the exit animation doesn't finish
    * @default 1000
    */
   exitTimeout?: number;
@@ -34,13 +42,16 @@ export interface UseToastOptions {
 export const useToast = ({
   duration = 10000,
   returnFocusRef,
+  defaultOpen = false,
   exitTimeout = 1000,
   onClosed,
 }: UseToastOptions = {}) => {
-  const [state, setState] = useState<ToastState>('hidden');
+  const [state, setState] = useState<ToastState>(
+    defaultOpen ? 'open' : 'hidden',
+  );
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [openId, setOpenId] = useState(0);
+  const [openId, setOpenId] = useState(defaultOpen ? 1 : 0);
 
   const onClosedRef = useRef(onClosed);
   useEffect(() => {
@@ -78,12 +89,16 @@ export const useToast = ({
     return () => window.clearTimeout(timer);
   }, [state, exitTimeout, finishClosing]);
 
+  // Props for the toast component
   const toastProps = {
-    className: state === 'closing' ? TOAST_CLOSING_CLASS_NAME : undefined,
+    className: classnames(toastClassNames.animated, {
+      [toastClassNames.closing]: state === 'closing',
+    }),
     onMouseEnter: () => setHovered(true),
     onMouseLeave: () => setHovered(false),
     onFocus: () => setFocused(true),
     onBlur: (e: FocusEvent<HTMLElement>) => {
+      // Only react when focus moves outside the toast
       if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
         setFocused(false);
       }
@@ -99,6 +114,7 @@ export const useToast = ({
     state,
     isVisible: state !== 'hidden',
     isPaused: paused,
+    openId,
     open,
     close,
     toastProps,
