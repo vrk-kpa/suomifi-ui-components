@@ -57,8 +57,16 @@ describe('snapshots match', () => {
   });
 
   describe('date input with datepicker', () => {
-    test('with smallScreen', async () => {
+    beforeEach(() => {
       jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+    });
+
+    afterEach(() => {
+      cleanup();
+      jest.useRealTimers();
+    });
+
+    test('with smallScreen', async () => {
       const user = userEvent.setup({ delay: null });
       const { baseElement, getByRole } = render(
         <DateInput
@@ -74,11 +82,9 @@ describe('snapshots match', () => {
         expect(baseElement.querySelector('[role="dialog"]')).toBeVisible();
       });
       expect(baseElement).toMatchSnapshot();
-      cleanup();
     });
 
     test('with controlled input value', async () => {
-      jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
       const user = userEvent.setup({ delay: null });
       const { baseElement, getByRole } = render(
         <DateInput
@@ -93,7 +99,6 @@ describe('snapshots match', () => {
         expect(baseElement.querySelector('[role="dialog"]')).toBeVisible();
       });
       expect(baseElement).toMatchSnapshot();
-      cleanup();
     });
   });
 });
@@ -148,9 +153,17 @@ describe('callbacks', () => {
   });
 
   describe('onChange', () => {
+    beforeEach(() => {
+      jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+    });
+
+    afterEach(() => {
+      cleanup();
+      jest.useRealTimers();
+    });
+
     it('calls onChange when input value is changed', async () => {
       const user = userEvent.setup({ delay: null });
-      jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
       const mockOnChange = jest.fn();
       const { getByRole } = render(
         <DateInput labelText="Date" onChange={mockOnChange} />,
@@ -161,12 +174,10 @@ describe('callbacks', () => {
         value: '1.1.2020',
         date: new Date(2020, 0, 1),
       });
-      cleanup();
     });
 
     it('calls onChange when date is selected', async () => {
       const user = userEvent.setup({ delay: null });
-      jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
       const mockOnChange = jest.fn();
       const { getByRole, getAllByText } = render(
         <DateInput
@@ -184,7 +195,6 @@ describe('callbacks', () => {
         value: '1.1.2020',
         date: new Date(2020, 0, 1),
       });
-      cleanup();
     });
   });
 
@@ -289,6 +299,15 @@ describe('props', () => {
   });
 
   describe('datePickerProps', () => {
+    beforeEach(() => {
+      jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+    });
+
+    afterEach(() => {
+      cleanup();
+      jest.useRealTimers();
+    });
+
     it('has user given className', async () => {
       const user = userEvent.setup({ delay: null });
       const { baseElement, getByRole } = render(
@@ -326,7 +345,6 @@ describe('props', () => {
 
       it('has next years removed from dropdown', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { baseElement, getByRole } = render(
           <DateInput
             labelText="Date"
@@ -345,7 +363,6 @@ describe('props', () => {
           expect(lis?.length).toBe(11);
           expect(lis?.[10]).toHaveTextContent('2020');
         }
-        cleanup();
       });
 
       it('has next months removed from dropdown', async () => {
@@ -388,14 +405,21 @@ describe('props', () => {
           '.fi-date-selectors_month-button',
         )[1];
         expect(button).toBeDisabled();
-        cleanup();
       });
     });
 
     describe('minDate', () => {
+      beforeEach(() => {
+        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+      });
+
+      afterEach(() => {
+        cleanup();
+        jest.useRealTimers();
+      });
+
       it('has previous date as table cell (instead of button)', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { getByRole, getByText } = render(
           <DateInput
             labelText="Date"
@@ -406,12 +430,10 @@ describe('props', () => {
         await user.click(getByRole('button'));
         const dateCell = getByText('14');
         expect(dateCell.tagName).toBe('TD');
-        cleanup();
       });
 
       it('has previous years removed from dropdown', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { baseElement, getByRole } = render(
           <DateInput
             labelText="Date"
@@ -430,12 +452,10 @@ describe('props', () => {
           expect(lis?.[0]).toHaveTextContent('2020');
           expect(lis?.length).toBe(11);
         }
-        cleanup();
       });
 
       it('has previous months removed from dropdown', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { baseElement, getByRole } = render(
           <DateInput
             labelText="Date"
@@ -454,12 +474,10 @@ describe('props', () => {
           expect(lis?.[0]).toHaveTextContent('Heinäkuu');
           expect(lis?.length).toBe(6);
         }
-        cleanup();
       });
 
       it('has previous month button disabled', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { baseElement, getByRole } = render(
           <DateInput
             labelText="Date"
@@ -475,13 +493,20 @@ describe('props', () => {
           expect(button).toBeDisabled();
         });
       });
-      cleanup();
     });
 
     describe('initialDate', () => {
+      beforeEach(() => {
+        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+      });
+
+      afterEach(() => {
+        cleanup();
+        jest.useRealTimers();
+      });
+
       it('has correct date', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { getByRole, getByText } = render(
           <DateInput
             labelText="Date"
@@ -495,12 +520,10 @@ describe('props', () => {
           'aria-label',
           '15 maanantai Kesäkuu 2015',
         );
-        cleanup();
       });
 
       it('has focus', async () => {
         const user = userEvent.setup({ delay: null });
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const { baseElement, getByRole, getByText } = render(
           <DateInput
             labelText="Date"
@@ -514,11 +537,19 @@ describe('props', () => {
         });
         const dateButton = getByText('15').closest('button');
         expect(dateButton).toHaveFocus();
-        cleanup();
       });
     });
 
     describe('dateAdapter', () => {
+      beforeEach(() => {
+        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
+      });
+
+      afterEach(() => {
+        cleanup();
+        jest.useRealTimers();
+      });
+
       const dateAdapter = {
         format: (date: Date) =>
           `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`,
@@ -533,7 +564,6 @@ describe('props', () => {
       };
 
       it('parses date from input field', async () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
         const user = userEvent.setup({ delay: null });
         const { baseElement, getByRole } = render(
           <DateInput
@@ -555,12 +585,9 @@ describe('props', () => {
           'aria-label',
           '15 lauantai Elokuu 2020 Valittu päivä',
         );
-        cleanup();
       });
 
       it('formats selected date to input field', async () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
-
         const user = userEvent.setup({ delay: null });
         const { getByRole, getByText } = render(
           <DateInput
@@ -575,7 +602,6 @@ describe('props', () => {
         ) as HTMLButtonElement;
         await user.click(dateButton);
         expect(getByRole('textbox')).toHaveValue('2020-1-16');
-        cleanup();
       });
 
       describe('datePickerEnabled', () => {
@@ -641,6 +667,7 @@ describe('props', () => {
 
         it('overwrites texts in previous month button', async () => {
           const user = userEvent.setup({ delay: null });
+          jest.useFakeTimers().setSystemTime(new Date('2020-01-01'));
           const { baseElement, getByRole } = render(
             <DateInput
               labelText="Date"
@@ -657,6 +684,7 @@ describe('props', () => {
             'vorheriger Monat Joulukuu',
           );
           cleanup();
+          jest.useRealTimers();
         });
       });
 
@@ -681,6 +709,7 @@ describe('props', () => {
           jest.advanceTimersByTime(1000);
           expect(mockOnChange).toBeCalledTimes(1);
           cleanup();
+          jest.useRealTimers();
         });
 
         it('resolves right away when no debounce is given', async () => {
@@ -798,6 +827,7 @@ describe('props', () => {
             );
             expect(dateButton).toHaveFocus();
             cleanup();
+            jest.useRealTimers();
           });
         });
       });
