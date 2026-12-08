@@ -4017,7 +4017,7 @@ exports[`snapshots match date input with datepicker with controlled input value 
         >
           <label
             class="c4 fi-label_label-span"
-            for="11"
+            for="15"
           >
             Date
           </label>
@@ -4031,7 +4031,7 @@ exports[`snapshots match date input with datepicker with controlled input value 
             <input
               autocomplete="off"
               class="c5 fi-date-input_input"
-              id="11"
+              id="15"
               placeholder="DateInput"
               type="text"
               value="15.1.2020"
@@ -4072,7 +4072,7 @@ exports[`snapshots match date input with datepicker with controlled input value 
           aria-atomic="true"
           aria-live="assertive"
           class="c4 c9 fi-status-text"
-          id="11-statusText"
+          id="15-statusText"
         />
       </div>
     </div>
@@ -4091,14 +4091,14 @@ exports[`snapshots match date input with datepicker with controlled input value 
       >
         <div
           class="c0 c12 fi-date-selectors_year-select fi-dropdown"
-          id="12"
+          id="16"
         >
           <div
             class="c2 c3 fi-label"
           >
             <label
               class="c4 c7 fi-visually-hidden"
-              id="12-label"
+              id="16-label"
             >
               Valitse vuosi
             </label>
@@ -4107,20 +4107,20 @@ exports[`snapshots match date input with datepicker with controlled input value 
             class="c0 fi-dropdown_input-wrapper"
           >
             <button
-              aria-controls="12-popover"
+              aria-controls="16-popover"
               aria-expanded="false"
               aria-haspopup="listbox"
-              aria-labelledby="12-displayValue 12-label"
+              aria-labelledby="16-displayValue 16-label"
               class="c6 fi-dropdown_button"
               data-floating-ui-placement="bottom"
-              id="12_button"
+              id="16_button"
               tabindex="0"
               type="button"
               value="2020"
             >
               <span
                 class="c4 fi-dropdown_display-value"
-                id="12-displayValue"
+                id="16-displayValue"
               >
                 2020
               </span>
@@ -4140,14 +4140,14 @@ exports[`snapshots match date input with datepicker with controlled input value 
         </div>
         <div
           class="c0 c12 fi-date-selectors_month-select fi-dropdown"
-          id="13"
+          id="17"
         >
           <div
             class="c2 c3 fi-label"
           >
             <label
               class="c4 c7 fi-visually-hidden"
-              id="13-label"
+              id="17-label"
             >
               Valitse kuukausi
             </label>
@@ -4156,20 +4156,20 @@ exports[`snapshots match date input with datepicker with controlled input value 
             class="c0 fi-dropdown_input-wrapper"
           >
             <button
-              aria-controls="13-popover"
+              aria-controls="17-popover"
               aria-expanded="false"
               aria-haspopup="listbox"
-              aria-labelledby="13-displayValue 13-label"
+              aria-labelledby="17-displayValue 17-label"
               class="c6 fi-dropdown_button"
               data-floating-ui-placement="bottom"
-              id="13_button"
+              id="17_button"
               tabindex="0"
               type="button"
               value="0"
             >
               <span
                 class="c4 fi-dropdown_display-value"
-                id="13-displayValue"
+                id="17-displayValue"
               >
                 Tammikuu
               </span>
@@ -6246,12 +6246,12 @@ exports[`snapshots match date input with datepicker with smallScreen 1`] = `
     </div>
   </div>
   <div
-    class="c0 c10 fi-date-picker fi-date-picker--small-screen fi-date-picker--small-screen-hidden"
+    class="c0 c10 fi-date-picker fi-date-picker--small-screen"
   >
     <div
       class="c2 fi-date-picker_small-screen-container"
       role="dialog"
-      style="visibility: hidden;"
+      style="visibility: visible;"
     >
       <div
         class="c2 fi-date-picker_slide-indicator-wrapper"
