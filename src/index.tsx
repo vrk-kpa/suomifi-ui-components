@@ -23,13 +23,14 @@ export {
   type CloseButtonProps,
 } from './core/Notification/Notification';
 export {
-  Toast,
-  useToast,
-  TOAST_CLOSING_CLASS_NAME,
-  type ToastProps,
-  type UseToastOptions,
-  type ToastState,
-} from './core/Toast';
+  ToastProvider,
+  useToasts,
+  toastProviderClassNames,
+  type ToastProviderProps,
+  type ShowToastOptions,
+  type ToastsContextValue,
+} from './core/Toast/ToastProvider/ToastProvider';
+export { Toast, ToastProps } from './core/Toast';
 export { Block, type BlockProps } from './core/Block/Block';
 export {
   Button,

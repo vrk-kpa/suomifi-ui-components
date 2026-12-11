@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Toast } from './Toast';
+import { Toast } from '../Toast';
 import {
   useToast,
   UseToastOptions,
