@@ -12,7 +12,12 @@ import {
   GlobalMarginProps,
   GlobalMargins,
 } from '../theme/utils/spacing';
-import { baseStyles, Overflow, ColumnWidthProps } from './Table.baseStyles';
+import {
+  baseStyles,
+  getColumnHeaderClassName,
+  Overflow,
+  ColumnWidthProps,
+} from './Table.baseStyles';
 import {
   filterDuplicateKeys,
   HTMLAttributesIncludingDataAttributes,
@@ -468,6 +473,7 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
                   tableClassNames.th,
                   col.className,
                   col.overflow && getOverflowClassName(col.overflow),
+                  getColumnHeaderClassName(col.key),
                   {
                     [tableClassNames.tdAlignRight]: col.textAlign === 'right',
                     [tableClassNames.tdAlignCenter]: col.textAlign === 'center',
@@ -480,9 +486,6 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
                     ? 'descending'
                     : undefined
                 }
-                width={col.width}
-                minWidth={col.minWidth}
-                maxWidth={col.maxWidth}
               >
                 {col.sortable ? (
                   <HtmlButton
@@ -550,9 +553,6 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
                     <HtmlTableCell
                       key={`loading-cell-${col.key}`}
                       className={tableClassNames.skeletonCell}
-                      width={col.width}
-                      minWidth={col.minWidth}
-                      maxWidth={col.maxWidth}
                     >
                       <Block
                         className={classnames(
@@ -689,6 +689,7 @@ const StyledTable = styled(
       theme,
       tableLayout,
       overflow,
+      rest.columns,
       cleanedGlobalMargins,
       marginProps,
     );
