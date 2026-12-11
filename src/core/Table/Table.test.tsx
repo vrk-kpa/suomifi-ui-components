@@ -378,4 +378,87 @@ describe('Table functionalities', () => {
     const radioButtons = screen.getAllByRole('radio');
     expect(radioButtons).toHaveLength(1);
   });
+
+  describe('TableLayout prop', () => {
+    it('defaults to auto layout', () => {
+      render(<Table caption="People" columns={columns} data={data} />);
+
+      expect(screen.getByRole('table')).toHaveStyle('table-layout: auto');
+    });
+
+    it('applies auto table layout', () => {
+      render(
+        <Table
+          caption="People"
+          columns={columns}
+          data={data}
+          tableLayout="auto"
+        />,
+      );
+
+      expect(screen.getByRole('table')).toHaveStyle('table-layout: auto');
+    });
+
+    it('applies fixed table layout', () => {
+      render(
+        <Table
+          caption="People"
+          columns={columns}
+          data={data}
+          tableLayout="fixed"
+        />,
+      );
+
+      expect(screen.getByRole('table')).toHaveStyle('table-layout: fixed');
+    });
+  });
+
+  describe('Table overflow prop', () => {
+    it('defaults to nowrap', () => {
+      render(<Table caption="People" columns={columns} data={data} />);
+
+      expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveStyle(
+        'white-space: nowrap',
+      );
+      expect(screen.getByRole('cell', { name: 'John Doe' })).toHaveStyle(
+        'white-space: nowrap',
+      );
+    });
+
+    it('applies nowrap overflow', () => {
+      render(
+        <Table
+          caption="People"
+          columns={columns}
+          data={data}
+          overflow="nowrap"
+        />,
+      );
+
+      expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveStyle(
+        'white-space: nowrap',
+      );
+      expect(screen.getByRole('cell', { name: 'John Doe' })).toHaveStyle(
+        'white-space: nowrap',
+      );
+    });
+
+    it('applies wrap overflow', () => {
+      render(
+        <Table
+          caption="People"
+          columns={columns}
+          data={data}
+          overflow="wrap"
+        />,
+      );
+
+      expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveStyle(
+        'white-space: normal; word-break: normal; overflow-wrap: normal',
+      );
+      expect(screen.getByRole('cell', { name: 'John Doe' })).toHaveStyle(
+        'white-space: normal; word-break: normal; overflow-wrap: normal',
+      );
+    });
+  });
 });
