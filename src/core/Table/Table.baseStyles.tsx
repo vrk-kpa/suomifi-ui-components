@@ -11,6 +11,10 @@ export type ColumnWidthProps = {
   maxWidth?: string | number;
 };
 
+// Column class name for column specific width styles
+export const getColumnHeaderClassName = (key: string): string =>
+  `fi-table_th-column-${key}`;
+
 export const getOverflowStyles = (overflow: Overflow) => {
   switch (overflow) {
     case 'break-word':
@@ -55,20 +59,11 @@ export const getOverflowStyles = (overflow: Overflow) => {
 const toCssSize = (value?: string | number) =>
   typeof value === 'number' ? `${value}px` : value;
 
-export const getColumnWidthStyles = ({
-  width,
-  minWidth,
-  maxWidth,
-}: ColumnWidthProps) => css`
-  width: ${toCssSize(width)};
-  min-width: ${toCssSize(minWidth)};
-  max-width: ${toCssSize(maxWidth)};
-`;
-
 export const baseStyles = (
   theme: SuomifiTheme,
   tableLayout: 'auto' | 'fixed',
   overflow: Overflow,
+  columns: readonly ({ key: string } & ColumnWidthProps)[],
   globalMargins?: MarginProps,
   propMargins?: MarginProps,
 ) => css`
@@ -102,6 +97,17 @@ export const baseStyles = (
 
     /* This exists as a bit of a hack to make the focus ring work in horizontal scrolling tables */
     border: 2px solid transparent;
+
+    /* Dynamic class names for table header cells based on column key */
+    ${columns.map(
+      (col) => css`
+        .${getColumnHeaderClassName(col.key)} {
+          width: ${toCssSize(col.width)};
+          min-width: ${toCssSize(col.minWidth)};
+          max-width: ${toCssSize(col.maxWidth)};
+        }
+      `,
+    )}
 
     &:focus-visible {
       outline: none;
