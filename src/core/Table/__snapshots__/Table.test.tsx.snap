@@ -623,7 +623,7 @@ exports[`Table functionalities matches snapshot 1`] = `
           class="c7"
         >
           <th
-            class="c8 fi-table_th"
+            class="c8 fi-table_th fi-table_th-column-name"
             scope="col"
           >
             <button
@@ -659,7 +659,7 @@ exports[`Table functionalities matches snapshot 1`] = `
             </button>
           </th>
           <th
-            class="c8 fi-table_th fi-table_td--align-right"
+            class="c8 fi-table_th fi-table_th-column-age fi-table_td--align-right"
             scope="col"
           >
             <button
