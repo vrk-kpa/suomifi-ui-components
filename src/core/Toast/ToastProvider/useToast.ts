@@ -8,7 +8,7 @@ import {
   type RefObject,
 } from 'react';
 import classnames from 'classnames';
-import { toastClassNames } from './Toast';
+import { toastClassNames } from '../Toast';
 
 export type ToastState = 'hidden' | 'open' | 'closing';
 

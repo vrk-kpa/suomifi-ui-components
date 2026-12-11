@@ -7,6 +7,7 @@ import cssImport from 'postcss-import';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import dts from 'rollup-plugin-dts';
+import preserveDirectives from 'rollup-plugin-preserve-directives';
 import { babel } from '@rollup/plugin-babel';
 import { bundleStats } from 'rollup-plugin-bundle-stats';
 
@@ -80,6 +81,7 @@ const plugins = (tsConfig, extractCSS) =>
       inject: false,
       extract: !!extractCSS,
     }),
+    preserveDirectives(),
     analyze &&
       bundleStats({
         outDir: '',
@@ -116,5 +118,10 @@ export default [
     input: 'src/index.tsx',
     output: output['types'],
     plugins: [dts()],
+    onwarn(warning, warn) {
+      // preserveDirectives re-adds the directives Rollup warns about removing
+      if (warning.code === 'MODULE_LEVEL_DIRECTIVE') return;
+      warn(warning);
+    },
   },
 ];
