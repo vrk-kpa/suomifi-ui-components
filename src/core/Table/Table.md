@@ -43,6 +43,7 @@ interface TableColumn {
 ```
 
 - Define table data (rows) by providing an array of objects where each column key is present. Each row must also have a unique id. In case of empty cell, provide an empty string `''` for that column key
+- If one or more columns are sortable, also provide `sortText` in Table props.
 
 #### TypeScript type safety
 
@@ -160,6 +161,8 @@ const data = [
 
 You can set `sortable: true` to any column you wish be able to sort the table with. You can either let the component handle the data sorting, or provide a `tableSortCallback()` prop to handle data sorting with a custom logic. The function receives the key of the sorted column and a string of `'asc' | 'desc'` as parameters.
 
+If you mark a column as sortable, remember to provide `sortText` prop to convey sortability to screen reader users.
+
 You can also apply a default sort order when the table first renders by using the `defaultSort` prop. The prop accepts an object with two properties:
 
 - `columnKey`: The key of the column to sort by (must match a column with `sortable: true`)
@@ -248,6 +251,7 @@ const dataArr = [
   <Table
     caption="People in the project"
     columns={columns}
+    sortText="sort"
     data={dataArr}
     tableSortedAriaLiveText={(sortedColumn, direction) =>
       `Table is sorted by ${sortedColumn} ${
@@ -340,6 +344,7 @@ const dataArr = [
     caption="People in the project"
     columns={columns}
     data={dataArr}
+    sortText="sort"
     defaultSort={{ columnKey: 'hours_worked', direction: 'desc' }}
     tableSortedAriaLiveText={(sortedColumn, direction) =>
       `Table is sorted by ${sortedColumn} ${
