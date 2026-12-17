@@ -167,8 +167,11 @@ export interface BaseTableProps<TColumns extends readonly TableColumn[]>
     columnKey: string;
     direction: 'asc' | 'desc';
   };
-  /** Text to tell screen reader users the function of the sort buttons e.g. "sort" or "sort table by column" */
-  sortText: string;
+  /**
+   * Text to tell screen reader users the function of the sort buttons e.g. "sort" or "sort table by column"
+   * provide this if one or more columns are sortable.
+   */
+  sortText?: string;
   /** Displays skeleton rows (default of 5) to indicate the table is waiting to receive data */
   loading?: boolean;
   /** Optional override of the default amount (5) of skeleton rows when `loading` is true */
@@ -387,7 +390,7 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
           tableSortedAriaLiveText &&
           tableSortedAriaLiveText(getSortColumnLabel(), getSortDirection())}
       </VisuallyHidden>
-      <VisuallyHidden id={sortTextId}>{sortText}</VisuallyHidden>
+      {sortText && <VisuallyHidden id={sortTextId}>{sortText}</VisuallyHidden>}
       <HtmlTable
         className={classnames(tableClassNames.table, {
           [tableClassNames.condensed]: condensed,
@@ -435,7 +438,7 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
                   <HtmlButton
                     onClick={() => sortData(col.key)}
                     className={tableClassNames.sortButton}
-                    aria-describedby={sortTextId}
+                    aria-describedby={sortText ? sortTextId : undefined}
                   >
                     {col.labelText}
                     {!sortColumn.includes(col.key) && <IconSort />}
