@@ -217,7 +217,6 @@ export interface BaseTableProps<TColumns extends readonly TableColumn[]>
    * - `nowrap`: Prevent wrapping and keep content on a single line.
    * - `wrap`: Wrap content at normal word boundaries.
    * - `break-word`: Allow long unbroken strings to wrap when necessary.
-   *   space.
    *
    * @default 'nowrap'
    */
