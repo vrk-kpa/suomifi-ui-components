@@ -1,6 +1,6 @@
 {
   "name": "suomifi-ui-components",
-  "version": "19.0.0",
+  "version": "19.0.0-5",
   "description": "Suomi.fi UI component library",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -157,7 +157,7 @@
     "date-fns": "2.30.0",
     "polished": "4.2.2",
     "react-modal": "3.16.3",
-    "suomifi-design-tokens": "7.0.0",
+    "suomifi-design-tokens": "7.1.0",
     "suomifi-icons": "8.1.0"
   },
   "peerDependencies": {

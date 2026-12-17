@@ -98,6 +98,15 @@ exports[`props children should match snapshot 1`] = `
   border-radius: 4px;
 }
 
+.c1.fi-toast--animated {
+  animation: dveTew 0.6s linear(0, 0.0212, 0.0764, 0.1545, 0.2463, 0.3445, 0.4435, 0.5391, 0.6282, 0.7091, 0.7805, 0.8421, 0.8939, 0.9365, 0.9704, 0.9967, 1.0162, 1.03, 1.0389, 1.044, 1.0459, 1.0455, 1.0433, 1.04, 1.0359, 1.0314, 1.0269, 1.0224, 1.0182, 1.0144, 1.011, 1.008, 1.0055, 1.0034, 1.0018, 1.0005, 0.9995, 0.9988, 0.9983, 0.998, 0.9979, 0.9979, 0.998, 0.9981, 0.9983, 0.9985, 0.9987, 0.9989, 0.9991, 0.9993, 0.9995) both;
+}
+
+.c1.fi-toast--animated.fi-toast--closing {
+  animation-name: jYMbiR;
+  pointer-events: none;
+}
+
 .c1.fi-toast {
   background-color: hsl(0, 0%, 100%);
 }
@@ -188,6 +197,12 @@ exports[`props children should match snapshot 1`] = `
   box-shadow: 0 0 0 2px hsl(196, 77%, 44%);
   z-index: 9999;
   outline: 3px solid transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c1.fi-toast--animated {
+    animation-duration: 1ms;
+  }
 }
 
 <div>
