@@ -428,7 +428,7 @@ const BaseTable = <TColumns extends readonly TableColumn[]>(
                     ? 'ascending'
                     : sortColumn === `${col.key}-desc`
                     ? 'descending'
-                    : 'none'
+                    : undefined
                 }
               >
                 {col.sortable ? (
