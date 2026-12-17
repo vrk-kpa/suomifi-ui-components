@@ -15,7 +15,7 @@ import { styled } from 'styled-components';
 import classnames from 'classnames';
 import { Toast } from '../Toast';
 import { TOAST_CLOSING_CLASS_NAME, useToast } from './useToast';
-import { baseStyles } from '../ToastProvider/ToastProvider.baseStyles';
+import { baseStyles } from './ToastProvider.baseStyles';
 import { HtmlDiv, HtmlDivWithRef, HtmlDivWithRefProps } from '../../../reset';
 import { VisuallyHidden } from '../../VisuallyHidden/VisuallyHidden';
 import { SuomifiThemeContext, SuomifiThemeProp } from '../../theme';
@@ -39,6 +39,14 @@ export interface ToastProviderProps {
    * @default 'main'
    */
   mainSelector?: string;
+  /**
+   * Max width of main content area. Providing this will allow dynamic
+   * horizontal alignment without using resize observers.
+   *
+   * For a width that varies by screen size, pass a CSS custom property,
+   * e.g. `'var(--content-max-width)'`, and set it in your own media queries.
+   */
+  contentMaxWidth?: string;
   /**
    * z-index of the toast container. Defaults to the theme's `zindexes.toast`.
    */
@@ -104,8 +112,6 @@ const getTop = (header: Element | null, gap: number) =>
 
 /** Aligned with the main content area's right edge, except on small screens */
 const getOffset = (main: Element | null, gap: number, breakpoint: string) => {
-  // The exact inverse of the min-width query in the styles, so the two never
-  // overlap. matchMedia is missing in some test environments such as jsdom.
   const isMobile =
     window.matchMedia?.(`(min-width: ${breakpoint})`).matches === false;
   if (isMobile || !main) return gap;
@@ -127,12 +133,18 @@ const setProperty = (
   else element.style.setProperty(name, value);
 };
 
+interface StyledToastContainerProps
+  extends HtmlDivWithRefProps,
+    SuomifiThemeProp {
+  contentMaxWidth?: string;
+}
+
 const StyledToastContainer = styled(
-  ({ theme, ...passProps }: HtmlDivWithRefProps & SuomifiThemeProp) => (
+  ({ theme, contentMaxWidth, ...passProps }: StyledToastContainerProps) => (
     <HtmlDivWithRef {...passProps} />
   ),
 )`
-  ${({ theme }) => baseStyles(theme)}
+  ${({ theme, contentMaxWidth }) => baseStyles(theme, contentMaxWidth)}
 `;
 
 interface ToastEntry {
@@ -231,6 +243,7 @@ export const ToastProvider = ({
   closeText,
   headerSelector = 'header',
   mainSelector = 'main',
+  contentMaxWidth,
   zIndex,
 }: ToastProviderProps) => {
   const { suomifiTheme } = useContext(SuomifiThemeContext);
@@ -265,20 +278,65 @@ export const ToastProvider = ({
   }, [headerSelector, gap]);
 
   const updateOffset = useCallback(() => {
+    if (contentMaxWidth) return;
     const main = findAnchor(mainSelector, warnedSelectors.current);
     setProperty(
       containerRef.current,
       '--fi-toast-offset',
       `${getOffset(main, gap, breakpoint)}px`,
     );
-  }, [mainSelector, gap, breakpoint]);
+  }, [contentMaxWidth, mainSelector, gap, breakpoint]);
 
-  // Keep the toasts below the header while it scrolls out of view
+  /*
+   * Keep the position up to date while any toast is visible, listening only
+   * to what can affect it.
+   */
   useEffect(() => {
     if (!hasToasts) return;
-    window.addEventListener('scroll', updateTop, { passive: true });
-    return () => window.removeEventListener('scroll', updateTop);
-  }, [hasToasts, updateTop]);
+    const measureOffset = !contentMaxWidth;
+
+    // Throttle measurements to one measurement per frame, however many events fire
+    let frame = 0;
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        updateTop();
+        updateOffset();
+      });
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    if (measureOffset) window.addEventListener('resize', scheduleUpdate);
+
+    // Workaround for when ResizeObserver missing in some test environments such as jsdom
+    const observer =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(scheduleUpdate);
+    const observed = [
+      document.querySelector(headerSelector),
+      ...(measureOffset
+        ? [document.querySelector(mainSelector), document.documentElement]
+        : []),
+    ];
+    observed.forEach((element) => {
+      if (element) observer?.observe(element);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      observer?.disconnect();
+    };
+  }, [
+    hasToasts,
+    contentMaxWidth,
+    headerSelector,
+    mainSelector,
+    updateTop,
+    updateOffset,
+  ]);
 
   const showToast = useCallback(
     (content: ReactNode, options: ShowToastOptions = {}) => {
@@ -330,6 +388,7 @@ export const ToastProvider = ({
         className={baseClassName}
         forwardedRef={containerRef}
         theme={suomifiTheme}
+        contentMaxWidth={contentMaxWidth}
       >
         {toasts.map((entry) => (
           <ToastItem

@@ -2,12 +2,25 @@ import { css } from 'styled-components';
 import { SuomifiTheme } from '../../theme';
 
 /**
- * How long after the slide-out starts the slot begins to collapse.
- * 0 overlaps the two fully.
+Delay between slide-out start and vertical collapse
  */
 const COLLAPSE_DELAY = '100ms';
 
-export const baseStyles = (theme: SuomifiTheme) => css`
+/*
+ * Offset that aligns toasts with the right edge of a centered content area.
+ */
+const contentWidthStyles = (gap: string, contentMaxWidth: string) => css`
+  padding-inline: max(${gap}, calc((100% - ${contentMaxWidth}) / 2 + ${gap}));
+  --fi-toast-offset: max(
+    ${gap},
+    calc((100vw - ${contentMaxWidth}) / 2 + ${gap})
+  );
+`;
+
+export const baseStyles = (
+  theme: SuomifiTheme,
+  contentMaxWidth?: string,
+) => css`
   &.fi-toast-provider {
     position: fixed;
     top: var(--fi-toast-top, ${theme.spacing.xs});
@@ -17,6 +30,8 @@ export const baseStyles = (theme: SuomifiTheme) => css`
     z-index: var(--fi-toast-z-index, ${theme.zindexes.toast});
     /* The container spans the viewport width; only the toasts take clicks */
     pointer-events: none;
+
+    ${contentMaxWidth && contentWidthStyles(theme.spacing.xs, contentMaxWidth)}
   }
 
   & .fi-toast-provider_slot {
@@ -44,7 +59,6 @@ export const baseStyles = (theme: SuomifiTheme) => css`
 
     & > .fi-toast {
       pointer-events: auto;
-
       /* stylelint-disable media-query-no-invalid */
       @media (min-width: ${theme.breakpoints.s}) {
         width: fit-content;
