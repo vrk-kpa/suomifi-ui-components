@@ -3,15 +3,18 @@ import { SuomifiTheme } from '../theme';
 import { font, element } from '../theme/reset';
 import { MarginProps, buildSpacingCSS } from '../theme/utils/spacing';
 
+const SLIDE_DISTANCE =
+  'calc(100% + var(--fi-toast-offset, 100vw) + var(--fi-toast-nudge-x, 0px))';
+
 const toastIn = keyframes`
   from {
-    translate: calc(100% + var(--fi-toast-offset, 100vw)) 0;
+     translate: ${SLIDE_DISTANCE} 0;
   }
 `;
 
 const toastOut = keyframes`
   to {
-    translate: calc(100% + var(--fi-toast-offset, 100vw)) 0;
+     translate: ${SLIDE_DISTANCE} 0;
   }
 `;
 
