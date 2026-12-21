@@ -7,13 +7,20 @@ Delay between slide-out start and vertical collapse
 const COLLAPSE_DELAY = '100ms';
 
 /*
+ * Nudges let services fine-tune the position from their own CSS, e.g.
+ * `.fi-toast-provider { --fi-toast-nudge-y: 8px; }`.
+ * Values need a unit (0px, not 0), or the calc() using them becomes invalid.
+ */
+const NUDGE_X = 'var(--fi-toast-nudge-x, 0px)';
+const NUDGE_Y = 'var(--fi-toast-nudge-y, 0px)';
+
+/*
  * Offset that aligns toasts with the right edge of a centered content area.
  */
 const contentWidthStyles = (gap: string, contentMaxWidth: string) => css`
   padding-inline: max(${gap}, calc((100% - ${contentMaxWidth}) / 2 + ${gap}));
-  --fi-toast-offset: max(
-    ${gap},
-    calc((100vw - ${contentMaxWidth}) / 2 + ${gap})
+  padding-inline-end: calc(
+    max(${gap}, calc((100% - ${contentMaxWidth}) / 2 + ${gap})) + ${NUDGE_X}
   );
 `;
 
@@ -23,10 +30,12 @@ export const baseStyles = (
 ) => css`
   &.fi-toast-provider {
     position: fixed;
-    top: var(--fi-toast-top, ${theme.spacing.xs});
+    top: calc(var(--fi-toast-top, ${theme.spacing.xs}) + ${NUDGE_Y});
     left: 0;
     right: 0;
-    padding-inline: var(--fi-toast-offset, ${theme.spacing.xs});
+    padding-inline-end: calc(
+      var(--fi-toast-offset, ${theme.spacing.xs}) + ${NUDGE_X}
+    );
     z-index: var(--fi-toast-z-index, ${theme.zindexes.toast});
     /* The container spans the viewport width; only the toasts take clicks */
     pointer-events: none;
@@ -65,6 +74,10 @@ export const baseStyles = (
         min-width: 350px;
       }
     }
+  }
+
+  & .fi-toast-provider_content {
+    line-height: inherit;
   }
 
   @media (prefers-reduced-motion: reduce) {

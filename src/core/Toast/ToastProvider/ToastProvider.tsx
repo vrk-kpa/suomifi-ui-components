@@ -13,7 +13,7 @@ import React, {
 } from 'react';
 import { styled } from 'styled-components';
 import classnames from 'classnames';
-import { Toast } from '../Toast';
+import { InternalToastProps, Toast } from '../Toast';
 import { TOAST_CLOSING_CLASS_NAME, useToast } from './useToast';
 import { baseStyles } from './ToastProvider.baseStyles';
 import { HtmlDiv, HtmlDivWithRef, HtmlDivWithRefProps } from '../../../reset';
@@ -53,18 +53,22 @@ export interface ToastProviderProps {
   zIndex?: number;
 }
 
-export interface ShowToastOptions {
-  /**
-   * Time in ms before the toast closes automatically.
-   * Pass `null` for toasts that contain actions or longer content.
-   * @default 10000
-   */
+export interface ShowToastOptions
+  extends Pick<
+    InternalToastProps,
+    'headingText' | 'headingVariant' | 'className'
+  > {
+  /** @default 10000. `null` disables auto-close. */
   duration?: number | null;
-  /**
-   * Element that receives focus if the toast is closed while focused.
-   * Defaults to the element that had focus when the toast was shown.
-   */
+  /** Defaults to the element that had focus when the toast was shown. */
   returnFocusRef?: RefObject<HTMLElement | null>;
+  /** Overrides the provider's closeText for this toast */
+  closeText?: string;
+  /**
+   * Called when the user clicks the close button, before the toast closes.
+   * Not called when the toast closes by timeout or dismissToast.
+   */
+  onCloseButtonClick?: () => void;
 }
 
 export interface ToastsContextValue {
@@ -80,6 +84,7 @@ export const toastProviderClassNames = {
   slotCollapsing: `${baseClassName}_slot--collapsing`,
   slotInner: `${baseClassName}_slot-inner`,
   slotContent: `${baseClassName}_slot-content`,
+  content: `${baseClassName}_content`,
 };
 
 /** Removes a collapsed slot if its transitionend never fires */
@@ -150,7 +155,7 @@ const StyledToastContainer = styled(
 interface ToastEntry {
   id: number;
   content: ReactNode;
-  duration?: number | null;
+  options: ShowToastOptions;
   returnFocusRef: RefObject<HTMLElement | null>;
   dismissed: boolean;
 }
@@ -168,9 +173,11 @@ const ToastItem = ({
   onAnnounce,
   onRemove,
 }: ToastItemProps) => {
+  const { options } = entry;
+
   const toast = useToast({
     defaultOpen: true,
-    duration: entry.duration,
+    duration: options.duration,
     returnFocusRef: entry.returnFocusRef,
   });
   const { close } = toast;
@@ -182,12 +189,11 @@ const ToastItem = ({
   const slideDone = toast.state === 'hidden';
 
   useEffect(() => {
-    // Announce the rendered text once; the ref guards against
-    // Strict Mode running effects twice in development
     if (announced.current) return;
     announced.current = true;
-    onAnnounce(contentRef.current?.textContent ?? '');
-  }, [onAnnounce]);
+    const text = contentRef.current?.textContent ?? '';
+    onAnnounce([options.headingText, text].filter(Boolean).join('. '));
+  }, [onAnnounce, options.headingText]);
 
   useEffect(() => {
     if (entry.dismissed) close();
@@ -207,6 +213,8 @@ const ToastItem = ({
     return () => window.clearTimeout(timer);
   }, [slideDone, entry.id, onRemove]);
 
+  const { className: animationClassName, ...lifecycleProps } = toast.toastProps;
+
   return (
     <HtmlDiv
       className={classnames(toastProviderClassNames.slot, {
@@ -220,15 +228,23 @@ const ToastItem = ({
       <HtmlDiv className={toastProviderClassNames.slotInner}>
         <HtmlDiv className={toastProviderClassNames.slotContent}>
           <Toast
-            {...toast.toastProps}
-            className={classnames(toast.toastProps.className, {
+            {...lifecycleProps}
+            className={classnames(animationClassName, options.className, {
               [TOAST_CLOSING_CLASS_NAME]: slideDone,
             })}
+            headingText={options.headingText}
+            headingVariant={options.headingVariant}
             showCloseButton
-            closeText={closeText}
-            onCloseButtonClick={close}
+            closeText={options.closeText ?? closeText}
+            onCloseButtonClick={() => {
+              options.onCloseButtonClick?.();
+              close();
+            }}
           >
-            <HtmlDivWithRef forwardedRef={contentRef}>
+            <HtmlDivWithRef
+              className={toastProviderClassNames.content}
+              forwardedRef={contentRef}
+            >
               {entry.content}
             </HtmlDivWithRef>
           </Toast>
@@ -353,7 +369,7 @@ export const ToastProvider = ({
         {
           id,
           content,
-          duration: options.duration,
+          options,
           returnFocusRef: options.returnFocusRef ?? { current: activeElement },
           dismissed: false,
         },
