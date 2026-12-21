@@ -173,4 +173,42 @@ describe('ToastProvider', () => {
       );
     });
   });
+
+  describe('position nudges', () => {
+    const renderProvider = (contentMaxWidth?: string) => {
+      render(
+        <ToastProvider closeText="Close" contentMaxWidth={contentMaxWidth}>
+          {null}
+        </ToastProvider>,
+      );
+      return document.querySelector('.fi-toast-provider') as HTMLElement;
+    };
+    const modifier = '&.fi-toast-provider';
+
+    it('adds the vertical nudge to the top position', () => {
+      expect(renderProvider()).toHaveStyleRule(
+        'top',
+        expect.stringContaining('+ var(--fi-toast-nudge-y, 0px)'),
+        { modifier },
+      );
+    });
+
+    it('adds the horizontal nudge to the end padding', () => {
+      expect(renderProvider()).toHaveStyleRule(
+        'padding-inline-end',
+        expect.stringContaining('+ var(--fi-toast-nudge-x, 0px)'),
+        { modifier },
+      );
+    });
+
+    it('adds the horizontal nudge with contentMaxWidth', () => {
+      expect(renderProvider('1200px')).toHaveStyleRule(
+        'padding-inline-end',
+        expect.stringMatching(
+          /max\(10px, calc\(\(100% - 1200px\) \/ 2 \+ 10px\)\) \+ var\(--fi-toast-nudge-x, 0px\)/,
+        ),
+        { modifier },
+      );
+    });
+  });
 });
