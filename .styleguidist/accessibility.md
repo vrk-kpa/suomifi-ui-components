@@ -18,9 +18,10 @@ Using the Suomi.fi component library does not automatically make your project ac
 
 ## Known issues
 
-Updated May 8th, 2026.
+Updated December 21st, 2026.
 
 - **SingleSelect**: The selected state of an option is not read out by JAWS.
+- **SingleSelect/MultiSelect**: VoiceOver cursor on iOS can jump unexpectedly from the selection dropdown back to the input element. The behavior can occur upon first time entering the dropdown.
 
 ## Our accessibility checklist
 
