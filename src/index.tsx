@@ -30,7 +30,7 @@ export {
   type ShowToastOptions,
   type ToastsContextValue,
 } from './core/Toast/ToastProvider/ToastProvider';
-export { Toast, ToastProps } from './core/Toast';
+export { Toast, ToastProps } from './core/Toast/Toast';
 export { Block, type BlockProps } from './core/Block/Block';
 export {
   Button,
