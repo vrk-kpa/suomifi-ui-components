@@ -1,4 +1,4 @@
-import { css, keyframes } from 'styled-components';
+import { css } from 'styled-components';
 import { SuomifiTheme } from '../theme';
 import { font, element } from '../theme/reset';
 import { MarginProps, buildSpacingCSS } from '../theme/utils/spacing';
@@ -6,25 +6,25 @@ import { MarginProps, buildSpacingCSS } from '../theme/utils/spacing';
 const SLIDE_DISTANCE =
   'calc(100% + var(--fi-toast-offset, 100vw) + var(--fi-toast-nudge-x, 0px))';
 
-const toastIn = keyframes`
-  from {
-     translate: ${SLIDE_DISTANCE} 0;
-  }
-`;
-
-const toastOut = keyframes`
-  to {
-     translate: ${SLIDE_DISTANCE} 0;
-  }
-`;
-
 const animationStyles = (theme: SuomifiTheme) => css`
+  @keyframes fi-toast-in {
+    from {
+      translate: ${SLIDE_DISTANCE} 0;
+    }
+  }
+
+  @keyframes fi-toast-out {
+    to {
+      translate: ${SLIDE_DISTANCE} 0;
+    }
+  }
+
   &.fi-toast--animated {
-    animation: ${toastIn} ${theme.transitions.toastTime}
+    animation: fi-toast-in ${theme.transitions.toastTime}
       ${theme.transitions.toastTimingFunction} both;
 
     &.fi-toast--closing {
-      animation-name: ${toastOut};
+      animation-name: fi-toast-out;
       pointer-events: none;
     }
 
