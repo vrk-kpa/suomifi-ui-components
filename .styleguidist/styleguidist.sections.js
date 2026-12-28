@@ -14,7 +14,6 @@ const singularComponents = [
   'Text',
   'Paragraph',
   'Notification',
-  'Toast',
   'Details',
   ['Form', 'TextInput'],
   ['Form', 'TimeInput'],
@@ -284,6 +283,12 @@ module.exports = {
           components: getComponentWithVariants('ReorderableList')([
             'ReorderableList/ReorderableList',
             'ReorderableListItem/ReorderableListItem',
+          ]),
+        },
+        {
+          name: 'Toast',
+          components: getComponentWithVariants('Toast')([
+            'ToastProvider/ToastProvider',
           ]),
         },
         {
