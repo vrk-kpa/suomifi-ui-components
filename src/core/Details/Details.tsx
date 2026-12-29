@@ -12,7 +12,7 @@ import {
   HtmlDetails,
   HtmlDetailsProps,
 } from '../../reset/HtmlDetails/HtmlDetails';
-import { HtmlDiv, HtmlSpan } from '../../reset';
+import { HtmlDiv } from '../../reset';
 import { IconArrowheadDown } from 'suomifi-icons';
 
 export interface DetailsProps extends HtmlDetailsProps, MarginProps {
@@ -52,7 +52,7 @@ const BaseDetails: React.FC<DetailsProps> = ({
     >
       <summary className={summaryClassName}>
         <IconArrowheadDown className={iconClassName} />
-        <HtmlSpan>{summaryLabel}</HtmlSpan>
+        {summaryLabel}
       </summary>
       <HtmlDiv className={contentClassName}>{children}</HtmlDiv>
     </HtmlDetails>
