@@ -12,7 +12,8 @@ import {
   HtmlDetails,
   HtmlDetailsProps,
 } from '../../reset/HtmlDetails/HtmlDetails';
-import { HtmlDiv } from '../../reset';
+import { HtmlDiv, HtmlSpan } from '../../reset';
+import { IconArrowheadDown } from 'suomifi-icons';
 
 export interface DetailsProps extends HtmlDetailsProps, MarginProps {
   /** CSS class for custom styles */
@@ -30,6 +31,7 @@ export interface DetailsProps extends HtmlDetailsProps, MarginProps {
 
 const baseClassName = 'fi-details';
 const summaryClassName = `${baseClassName}_summary`;
+const iconClassName = `${baseClassName}_icon`;
 const contentClassName = `${baseClassName}_content`;
 
 const BaseDetails: React.FC<DetailsProps> = ({
@@ -48,7 +50,10 @@ const BaseDetails: React.FC<DetailsProps> = ({
       className={classnames(baseClassName, className)}
       style={{ ...marginStyle, ...style }}
     >
-      <summary className={summaryClassName}>{summaryLabel}</summary>
+      <summary className={summaryClassName}>
+        <IconArrowheadDown className={iconClassName} />
+        <HtmlSpan>{summaryLabel}</HtmlSpan>
+      </summary>
       <HtmlDiv className={contentClassName}>{children}</HtmlDiv>
     </HtmlDetails>
   );
