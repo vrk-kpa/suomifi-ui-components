@@ -2,8 +2,8 @@
 
 - Toasts appear below the page header and align with the right edge of the main content area. Supports multiple concurrent toasts.
 - Toasts close automatically after 10 seconds. The timer pauses while the toast is hovered or has focus.
-- Accessibility is validated and better than in most available implementations.
-- If a toast is closed while it has focus, focus returns to the element that was focused when the toast was shown.
+- Screen reader behavior is built into the solution
+- If a toast is closed while it has focus, focus returns to the element that was focused when the toast was shown or another element given as a prop
 
 Examples:
 
@@ -34,35 +34,23 @@ import {
 
 const SaveButtons = () => {
   const { showToast, dismissToast } = useToasts();
-  const [lastId, setLastId] = React.useState(null);
 
   return (
     <Block style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
       <Button
-        onClick={() =>
-          setLastId(showToast('Information saved successfully'))
-        }
+        onClick={() => showToast('Information saved successfully')}
       >
         Show toast
       </Button>
       <Button
         variant="secondary"
         onClick={() =>
-          setLastId(
-            showToast('This toast stays until you close it.', {
-              duration: null
-            })
-          )
+          showToast('This toast stays until you close it.', {
+            duration: null
+          })
         }
       >
         Show toast without timeout
-      </Button>
-      <Button
-        variant="secondaryNoBorder"
-        disabled={lastId === null}
-        onClick={() => dismissToast(lastId)}
-      >
-        Dismiss latest toast
       </Button>
     </Block>
   );

@@ -39,8 +39,8 @@ export const baseStyles = (
     z-index: var(--fi-toast-z-index, ${theme.zindexes.toast});
     /* The container spans the viewport width; only the toasts take clicks */
     pointer-events: none;
-
-    ${contentMaxWidth && contentWidthStyles(theme.spacing.xs, contentMaxWidth)}
+    margin-left: ${theme.spacing.xs};
+    ${contentMaxWidth && contentWidthStyles(theme.spacing.xs, contentMaxWidth)};
   }
 
   & .fi-toast-provider_slot {
@@ -70,8 +70,7 @@ export const baseStyles = (
       pointer-events: auto;
       /* stylelint-disable media-query-no-invalid */
       @media (min-width: ${theme.breakpoints.s}) {
-        width: fit-content;
-        min-width: 350px;
+        width: 350px;
       }
     }
   }
