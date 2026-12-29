@@ -9,7 +9,7 @@ const COLLAPSE_DELAY = '100ms';
 /*
  * Nudges let services fine-tune the position from their own CSS, e.g.
  * `.fi-toast-provider { --fi-toast-nudge-y: 8px; }`.
- * Values need a unit (0px, not 0), or the calc() using them becomes invalid.
+ * Values need a unit (0px, not 0).
  */
 const NUDGE_X = 'var(--fi-toast-nudge-x, 0px)';
 const NUDGE_Y = 'var(--fi-toast-nudge-y, 0px)';
@@ -77,6 +77,7 @@ export const baseStyles = (
 
   & .fi-toast-provider_content {
     line-height: inherit;
+    overflow-wrap: anywhere;
   }
 
   @media (prefers-reduced-motion: reduce) {
