@@ -139,23 +139,21 @@ exports[`snapshot matches snapshot 1`] = `
   z-index: 9999;
 }
 
-.c1.fi-details .fi-details_summary .fi-icon {
-  transform: rotate(-90deg);
+.c1.fi-details .fi-details_summary .fi-details_icon {
+  transform: rotate(-90deg) scale(0.8, 1);
   padding-left: 1px;
   margin-right: 8px;
 }
 
 .c1.fi-details .fi-details_content {
   border-left: 2px solid hsl(212, 63%, 45%);
-  padding-left: 15px;
-  padding-top: 10px;
-  padding-bottom: 5px;
+  padding: 10px 0 5px 15px;
   margin-left: 8px;
   margin-top: 5px;
 }
 
-.c1.fi-details[open] .fi-icon {
-  transform: rotate(0deg);
+.c1.fi-details[open] .fi-details_icon {
+  transform: rotate(0deg) scale(0.8, 1);
 }
 
 <div>

@@ -24,23 +24,21 @@ export const baseStyles = (theme: SuomifiTheme) => css`
       }
       list-style: none;
 
-      & .fi-icon {
-        transform: rotate(-90deg);
+      & .fi-details_icon {
+        transform: rotate(-90deg) scale(0.8, 1);
         padding-left: 1px;
         margin-right: ${theme.spacing.insetM};
       }
     }
     & .fi-details_content {
       border-left: 2px solid ${theme.colors.highlightBase};
-      padding-left: ${theme.spacing.s};
-      padding-top: ${theme.spacing.xs};
-      padding-bottom: ${theme.spacing.xxs};
+      padding: ${theme.spacing.xs} 0 ${theme.spacing.xxs} ${theme.spacing.s};
       margin-left: ${theme.spacing.insetM};
       margin-top: ${theme.spacing.xxs};
     }
 
-    &[open] .fi-icon {
-      transform: rotate(0deg);
+    &[open] .fi-details_icon {
+      transform: rotate(0deg) scale(0.8, 1);
     }
   }
 `;
