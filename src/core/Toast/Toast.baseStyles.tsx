@@ -3,6 +3,37 @@ import { SuomifiTheme } from '../theme';
 import { font, element } from '../theme/reset';
 import { MarginProps, buildSpacingCSS } from '../theme/utils/spacing';
 
+const SLIDE_DISTANCE =
+  'calc(100% + var(--fi-toast-offset, 100vw) + var(--fi-toast-nudge-x, 0px))';
+
+const animationStyles = (theme: SuomifiTheme) => css`
+  @keyframes fi-toast-in {
+    from {
+      translate: ${SLIDE_DISTANCE} 0;
+    }
+  }
+
+  @keyframes fi-toast-out {
+    to {
+      translate: ${SLIDE_DISTANCE} 0;
+    }
+  }
+
+  &.fi-toast--animated {
+    animation: fi-toast-in ${theme.transitions.toastTime}
+      ${theme.transitions.toastTimingFunction} both;
+
+    &.fi-toast--closing {
+      animation-name: fi-toast-out;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 1ms;
+    }
+  }
+`;
+
 export const baseStyles = (
   theme: SuomifiTheme,
   globalMargins?: MarginProps,
@@ -12,6 +43,7 @@ export const baseStyles = (
   ${font(theme)('bodyTextSmall')}
   ${buildSpacingCSS(globalMargins)}
   ${buildSpacingCSS(propMargins, true)}
+  ${animationStyles(theme)}
   border-top: 4px solid ${theme.colors.successBase};
   width: 100%;
   box-shadow: ${theme.shadows.wideBoxShadow};

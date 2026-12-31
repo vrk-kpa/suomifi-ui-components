@@ -1,6 +1,8 @@
 `<Toast>` is a visual element that appears after an action to notify the user that the action was successful.
 
-This component provides only the visual element of the toast. Animation and usage logic will need to be built separately. Toast should be anchored at the top right corner of the page and stay visible for at least 10 seconds if it is not manually dismissed by the user.
+Toast should be anchored at the top right corner of the page and stay visible for at least 10 seconds if it is not manually dismissed by the user.
+
+The easiest way to show toasts is the [ToastProvider](./#/Components/Toast?id=toastprovider), which handles positioning, stacking, animation, timing, focus and screen reader announcements. The `Toast` component on its own provides only the visual element.
 
 If you need to show a dynamically appearing alert which is more persistent, use the [InlineAlert](./#/Components/InlineAlert) component instead.
 
@@ -10,8 +12,11 @@ Examples:
 - [Toast with heading](./#/Components/Toast?id=toast-with-heading)
 - [Toast with close button](./#/Components/Toast?id=toast-with-close-button)
 
+<div style="margin-bottom: 5px">
+  [Props & methods (Toast)](./#/Components/Toast?id=props--methods)
+</div>
 <div style="margin-bottom: 40px">
-  [Props & methods](./#/Components/Toast?id=props--methods)
+  [ToastProvider](./#/Components/Toast?id=toastprovider)
 </div>
 
 ### Basic use

@@ -135,6 +135,7 @@
     "rollup-plugin-bundle-stats": "4.21.6",
     "rollup-plugin-dts": "6.1.1",
     "rollup-plugin-postcss": "4.0.2",
+    "rollup-plugin-preserve-directives": "0.4.0",
     "rollup-plugin-progress": "1.1.2",
     "sass": "1.64.2",
     "sass-loader": "13.3.2",
@@ -156,7 +157,7 @@
     "date-fns": "2.30.0",
     "polished": "4.2.2",
     "react-modal": "3.16.3",
-    "suomifi-design-tokens": "7.0.0",
+    "suomifi-design-tokens": "7.1.0",
     "suomifi-icons": "8.1.0",
     "tslib": "2.6.1"
   },
